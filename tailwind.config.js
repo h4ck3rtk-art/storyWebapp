@@ -34,15 +34,7 @@ module.exports = {
           300: '#d4ae84',
         },
       },
-      typography: {
-        DEFAULT: {
-          css: {
-            color: '#e8ceac',
-            fontFamily: 'var(--font-lora)',
-          },
-        },
-      },
     },
   },
-  plugins: [require('@tailwindcss/typography')],
+  plugins: [],
 };
