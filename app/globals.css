@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-950: #0a0608;
+  --ink-900: #120d10;
+  --ink-800: #1e1419;
+  --ink-700: #2e1f27;
+  --ink-600: #3d2935;
+  --crimson-300: #f87185;
+  --crimson-400: #e8435a;
+  --crimson-500: #c41a33;
+  --crimson-600: #9b0f24;
+  --parchment-50: #fdf6ee;
+  --parchment-100: #f5e6d3;
+  --parchment-200: #e8ceac;
+  --parchment-300: #d4ae84;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ink-950);
+  color: var(--parchment-200);
+  font-family: var(--font-lora), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Grain overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: 0.35;
+}
+
+/* ── Selection ── */
+::selection {
+  background-color: var(--crimson-600);
+  color: var(--parchment-50);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--ink-900); }
+::-webkit-scrollbar-thumb { background: var(--ink-600); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--crimson-600); }
+
+/* ── Prose overrides for story reading ── */
+.story-prose {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.85;
+  color: var(--parchment-200);
+}
+.story-prose p { margin-bottom: 1.5em; }
+.story-prose h1,
+.story-prose h2,
+.story-prose h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  color: var(--parchment-50);
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+}
+.story-prose em { color: var(--parchment-100); }
+.story-prose strong { color: var(--parchment-50); }
+.story-prose hr {
+  border: none;
+  text-align: center;
+  margin: 2.5em 0;
+}
+.story-prose hr::after {
+  content: '· · ·';
+  color: var(--crimson-500);
+  font-size: 1.25rem;
+  letter-spacing: 0.5em;
+}
+
+/* ── Animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes flickerIn {
+  0%   { opacity: 0; }
+  10%  { opacity: 0.6; }
+  20%  { opacity: 0.1; }
+  40%  { opacity: 0.9; }
+  100% { opacity: 1; }
+}
+.animate-fade-in { animation: fadeIn 0.6s ease forwards; }
+.animate-flicker { animation: flickerIn 0.8s ease forwards; }
+
+/* ── Stagger delays ── */
+.delay-100 { animation-delay: 0.1s; opacity: 0; }
+.delay-200 { animation-delay: 0.2s; opacity: 0; }
+.delay-300 { animation-delay: 0.3s; opacity: 0; }
+.delay-400 { animation-delay: 0.4s; opacity: 0; }
+.delay-500 { animation-delay: 0.5s; opacity: 0; }
+
+/* ── Admin editor ── */
+.ql-toolbar { background: var(--ink-700) !important; border-color: var(--ink-600) !important; }
+.ql-container { background: var(--ink-800) !important; border-color: var(--ink-600) !important; }
+.ql-editor { color: var(--parchment-200) !important; font-family: var(--font-lora) !important; min-height: 400px; }
+.ql-editor.ql-blank::before { color: var(--parchment-300) !important; opacity: 0.4; }
+.ql-snow .ql-stroke { stroke: var(--parchment-300) !important; }
+.ql-snow .ql-fill { fill: var(--parchment-300) !important; }
+.ql-snow .ql-picker { color: var(--parchment-300) !important; }
